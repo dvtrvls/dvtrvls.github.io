@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dave Lugasan</title>
+    <meta
+      name="description"
+      content="Dave Lugasan — BS Applied Mathematics, Polytechnic University of the Philippines."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Set theme before first paint to avoid a flash.
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <span class="mono">Dave Lugasan</span>
+        <button class="theme mono" id="theme" type="button" aria-label="Toggle light and dark mode">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="intro">
+          <figure class="avatar">
+            <img src="pfp.jpg" alt="Dave Lugasan" width="220" height="220" />
+          </figure>
+
+          <h1>Dave <em>Lugasan</em></h1>
+          <p class="statement">
+            BS Applied Mathematics at the Polytechnic University of the Philippines.
+          </p>
+        </section>
+
+        <section class="block" aria-labelledby="about-label">
+          <h2 id="about-label" class="label mono">About</h2>
+          <dl class="rows">
+            <div class="row">
+              <dt>Name</dt>
+              <dd>Dave Lugasan</dd>
+            </div>
+            <div class="row">
+              <dt>Course</dt>
+              <dd>BS Applied Mathematics</dd>
+            </div>
+            <div class="row">
+              <dt>University</dt>
+              <dd>Polytechnic University of the Philippines</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="block" id="contact" aria-labelledby="contact-label">
+          <h2 id="contact-label" class="label mono">Contact</h2>
+          <ul class="rows links">
+            <li class="row">
+              <span class="key">Email</span>
+              <a class="link" href="mailto:davelugasan01@gmail.com">
+                davelugasan01@gmail.com
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <button class="copy" type="button" data-copy="davelugasan01@gmail.com">Copy</button>
+            </li>
+            <li class="row">
+              <span class="key">GitHub</span>
+              <a class="link" href="https://github.com/dvtrvls" target="_blank" rel="noreferrer">
+                github.com/dvtrvls
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <!-- When you have your LinkedIn URL, turn the span below into an <a class="link" href="..."> -->
+            <li class="row">
+              <span class="key">LinkedIn</span>
+              <span class="plain">Dave Lugasan</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="block block-figure" aria-labelledby="fig-label">
+          <h2 id="fig-label" class="label mono">Fig. 01</h2>
+          <div class="figure">
+            <div class="figure-head mono">
+              <span class="figure-eq"><i>ẋ</i> = <i>Ax</i> &nbsp;·&nbsp; <span id="eigen">λ = −0.25 ± 1.00i</span></span>
+              <div class="figure-modes" role="tablist" aria-label="Phase portrait type">
+                <button class="mode is-active" type="button" data-mode="spiral" role="tab" aria-selected="true">Spiral</button>
+                <button class="mode" type="button" data-mode="center" role="tab" aria-selected="false">Center</button>
+                <button class="mode" type="button" data-mode="saddle" role="tab" aria-selected="false">Saddle</button>
+                <button class="mode" type="button" data-mode="node" role="tab" aria-selected="false">Node</button>
+              </div>
+            </div>
+            <div class="figure-frame">
+              <canvas
+                id="phase"
+                role="img"
+                aria-label="Interactive 2D phase portrait of a linear dynamical system"
+              ></canvas>
+            </div>
+            <p class="figure-cap mono muted">click anywhere to trace an orbit</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer mono muted">
+        <span>© <span id="year">2027</span> Dave Lugasan</span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
