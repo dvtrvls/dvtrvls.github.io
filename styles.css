@@ -325,12 +325,15 @@ dd {
 }
 
 .project-thumb {
+  display: block;
   width: 100%;
+  padding: 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 2px;
   border: 1px solid var(--line);
   background: var(--panel);
+  cursor: pointer;
 }
 
 .project-thumb img {
@@ -342,7 +345,8 @@ dd {
   transition: filter 0.35s ease, transform 0.35s ease;
 }
 
-.project:hover .project-thumb img {
+.project:hover .project-thumb img,
+.project-thumb:focus-visible img {
   filter: grayscale(0) contrast(1.02);
   transform: scale(1.02);
 }
@@ -351,8 +355,116 @@ dd {
   filter: grayscale(0.92) brightness(0.9) contrast(1.04);
 }
 
-[data-theme="dark"] .project:hover .project-thumb img {
+[data-theme="dark"] .project:hover .project-thumb img,
+[data-theme="dark"] .project-thumb:focus-visible img {
   filter: grayscale(0) brightness(0.96) contrast(1.02);
+}
+
+.demo-trigger {
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-2);
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.demo-trigger:hover,
+.demo-trigger:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* Minimal demo lightbox modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(var(--bg-rgb), 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 780px;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.modal-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.modal-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-cap {
+  margin: 0.7rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+.modal-nav {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.ctl {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  color: var(--ink-2);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ctl:hover,
+.ctl:focus-visible {
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .project-head {
