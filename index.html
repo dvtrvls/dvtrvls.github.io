@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body>
     <canvas id="sky" aria-hidden="true"></canvas>
@@ -161,7 +161,7 @@
             </p>
 
             <article class="project">
-              <div class="project-thumb">
+              <button class="project-thumb" type="button" data-demo="exlibris" aria-label="Open Ex Libris screenshot demo">
                 <img
                   src="project-exlibris.jpg?v=2"
                   alt="Screenshot of Ex Libris personal book library"
@@ -169,7 +169,7 @@
                   width="960"
                   height="540"
                 />
-              </div>
+              </button>
               <div class="project-body">
                 <div class="project-head">
                   <h3>
@@ -183,12 +183,15 @@
                   Calm, low-RAM local library for PDFs, books, and reading links with
                   auto covers and persistent SQLite reading progress.
                 </p>
-                <p class="project-meta mono muted">vibe-coded · Node.js · SQLite · PDF.js</p>
+                <p class="project-meta mono muted">
+                  vibe-coded · Node.js · SQLite · PDF.js ·
+                  <button class="demo-trigger" type="button" data-demo="exlibris">Demo (3) ▸</button>
+                </p>
               </div>
             </article>
 
             <article class="project">
-              <div class="project-thumb">
+              <button class="project-thumb" type="button" data-demo="cratedrop" aria-label="Open CrateDrop screenshot demo">
                 <img
                   src="project-cratedrop.jpg?v=2"
                   alt="Screenshot of CrateDrop local music queue tool"
@@ -196,7 +199,7 @@
                   width="960"
                   height="540"
                 />
-              </div>
+              </button>
               <div class="project-body">
                 <div class="project-head">
                   <h3>CrateDrop</h3>
@@ -206,12 +209,15 @@
                   Ad-free local playlist queue and audio downloader built to organize
                   tracks and drop them straight onto a music player.
                 </p>
-                <p class="project-meta mono muted">vibe-coded · Python · yt-dlp · FFmpeg</p>
+                <p class="project-meta mono muted">
+                  vibe-coded · Python · yt-dlp · FFmpeg ·
+                  <button class="demo-trigger" type="button" data-demo="cratedrop">Demo (2) ▸</button>
+                </p>
               </div>
             </article>
 
             <article class="project">
-              <div class="project-thumb">
+              <button class="project-thumb" type="button" data-demo="stamaria" aria-label="Open Tara Sta. Maria screenshot demo">
                 <img
                   src="project-stamaria.jpg?v=2"
                   alt="Screenshot of Tara Sta. Maria place discovery app"
@@ -219,7 +225,7 @@
                   width="960"
                   height="540"
                 />
-              </div>
+              </button>
               <div class="project-body">
                 <div class="project-head">
                   <h3>Tara Sta. Maria</h3>
@@ -229,7 +235,10 @@
                   Mobile-first place discovery app around KM38 Pulong Buhangin,
                   Santa Maria, Bulacan — 281 spots, swipe deck, distance and vibe filters.
                 </p>
-                <p class="project-meta mono muted">vibe-coded · Vite · SQLite · PWA</p>
+                <p class="project-meta mono muted">
+                  vibe-coded · Vite · SQLite · PWA ·
+                  <button class="demo-trigger" type="button" data-demo="stamaria">Demo (3) ▸</button>
+                </p>
               </div>
             </article>
           </div>
@@ -241,6 +250,27 @@
       </footer>
     </div>
 
-    <script src="script.js?v=2"></script>
+    <!-- Minimal screenshot demo modal -->
+    <div class="modal" id="demo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="demo-title">
+      <div class="modal-card">
+        <div class="modal-head mono">
+          <span id="demo-title">Demo</span>
+          <button class="ctl" id="demo-close" type="button" aria-label="Close demo">Close</button>
+        </div>
+        <div class="modal-frame">
+          <img id="demo-img" src="" alt="" width="960" height="540" />
+        </div>
+        <p class="modal-cap" id="demo-cap"></p>
+        <div class="modal-foot mono">
+          <span id="demo-count" class="muted">1 / 1</span>
+          <span class="modal-nav">
+            <button class="ctl" id="demo-prev" type="button">← Prev</button>
+            <button class="ctl" id="demo-next" type="button">Next →</button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
   </body>
 </html>
