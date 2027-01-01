@@ -295,6 +295,21 @@ dd {
   color: var(--ink-2);
 }
 
+/* Open to */
+.open-note {
+  margin: 0 0 0.85rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.row-single {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--ink);
+}
+
 /* Links */
 .link {
   color: var(--ink);
