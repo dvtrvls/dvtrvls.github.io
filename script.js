@@ -14,6 +14,7 @@ themeBtn.addEventListener("click", () => {
   localStorage.setItem("theme", next);
   syncThemeLabel();
   draw();
+  drawSky(performance.now() * 0.001);
 });
 
 // ---------- Copy email ----------
@@ -230,13 +231,122 @@ canvas.addEventListener("click", (event) => {
   draw();
 });
 
-function tick() {
+// ---------- Ambient sky: subtle stars (dark) & mist clouds (light) ----------
+const skyCanvas = document.getElementById("sky");
+const sctx = skyCanvas.getContext("2d");
+let skyW = 0;
+let skyH = 0;
+let stars = [];
+let clouds = [];
+
+function seedSky() {
+  stars = [];
+  clouds = [];
+  // Deterministic seed so layout feels intentional on each load.
+  let s = 42;
+  const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+
+  // Dark mode: fine stars, sparser/softer behind the center text column.
+  const starCount = Math.min(110, Math.max(55, Math.round((skyW * skyH) / 14000)));
+  for (let i = 0; i < starCount; i++) {
+    const x = rand();
+    const y = rand();
+    const bright = rand() > 0.92;
+    stars.push({
+      x,
+      y,
+      r: bright ? 1.15 + rand() * 0.35 : 0.45 + rand() * 0.7,
+      a: bright ? 0.42 + rand() * 0.2 : 0.14 + rand() * 0.28,
+      speed: 0.4 + rand() * 0.9,
+      phase: rand() * Math.PI * 2,
+      drift: 0.0005 + rand() * 0.0012,
+    });
+  }
+
+  // Light mode: broad, whisper-soft monochrome mist wisps drifting horizontally.
+  for (let i = 0; i < 8; i++) {
+    clouds.push({
+      x: rand(),
+      y: 0.04 + rand() * 0.68,
+      rx: 180 + rand() * 240,
+      ry: 55 + rand() * 75,
+      a: 0.028 + rand() * 0.026,
+      vx: (0.0016 + rand() * 0.0028) * (i % 2 === 0 ? 1 : -1),
+    });
+  }
+}
+
+function resizeSky() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  skyW = window.innerWidth;
+  skyH = window.innerHeight;
+  skyCanvas.width = Math.round(skyW * dpr);
+  skyCanvas.height = Math.round(skyH * dpr);
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  seedSky();
+  drawSky(performance.now() * 0.001);
+}
+
+function drawSky(t) {
+  if (!skyW) return;
+  sctx.clearRect(0, 0, skyW, skyH);
+  const dark = root.dataset.theme === "dark";
+
+  if (dark) {
+    // Keep the center reading column calmer so typography stays effortless to read.
+    const center = skyW * 0.5;
+    const halfCol = 320;
+    for (const st of stars) {
+      const xNorm = (st.x + (reducedMotion ? 0 : t * st.drift * 0.3)) % 1;
+      const yNorm = (st.y - (reducedMotion ? 0 : t * st.drift) + 10) % 1;
+      const px = xNorm * skyW;
+      const py = yNorm * skyH;
+
+      const dist = Math.abs(px - center);
+      const colFade = dist < halfCol ? 0.32 + 0.68 * (dist / halfCol) : 1;
+      const twinkle = reducedMotion ? 1 : 0.72 + 0.28 * Math.sin(t * st.speed + st.phase);
+      const alpha = st.a * colFade * twinkle;
+
+      sctx.fillStyle = `rgba(237, 237, 237, ${alpha.toFixed(3)})`;
+      sctx.beginPath();
+      sctx.arc(px, py, st.r, 0, Math.PI * 2);
+      sctx.fill();
+    }
+  } else {
+    // Soft pale-ink atmospheric cloud wisps echoing the foggy light-mode cover.
+    for (const c of clouds) {
+      const xNorm = (c.x + (reducedMotion ? 0 : t * c.vx) + 10) % 1;
+      const cx = xNorm * (skyW + c.rx * 2) - c.rx;
+      const cy = c.y * skyH;
+
+      sctx.save();
+      sctx.translate(cx, cy);
+      sctx.scale(1, c.ry / c.rx);
+      const grad = sctx.createRadialGradient(0, 0, 0, 0, 0, c.rx);
+      grad.addColorStop(0, `rgba(10, 10, 10, ${c.a.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(10, 10, 10, ${(c.a * 0.4).toFixed(3)})`);
+      grad.addColorStop(1, "rgba(10, 10, 10, 0)");
+      sctx.fillStyle = grad;
+      sctx.beginPath();
+      sctx.arc(0, 0, c.rx, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.restore();
+    }
+  }
+}
+
+function tick(now) {
   phaseT += 0.016;
   draw();
+  drawSky(now * 0.001);
   requestAnimationFrame(tick);
 }
 
-window.addEventListener("resize", resize);
+window.addEventListener("resize", () => {
+  resize();
+  resizeSky();
+});
 resize();
+resizeSky();
 eigenEl.textContent = formatEigenvalues(A);
 if (!reducedMotion) requestAnimationFrame(tick);
