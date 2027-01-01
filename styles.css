@@ -338,19 +338,21 @@ dd {
   height: 100%;
   object-fit: cover;
   display: block;
+  filter: grayscale(0.92) contrast(1.03);
   transition: filter 0.35s ease, transform 0.35s ease;
 }
 
 .project:hover .project-thumb img {
+  filter: grayscale(0) contrast(1.02);
   transform: scale(1.02);
 }
 
 [data-theme="dark"] .project-thumb img {
-  filter: brightness(0.86) contrast(1.04);
+  filter: grayscale(0.92) brightness(0.9) contrast(1.04);
 }
 
-[data-theme="dark"] .project-thumb-invert img {
-  filter: invert(0.935) contrast(1.04);
+[data-theme="dark"] .project:hover .project-thumb img {
+  filter: grayscale(0) brightness(0.96) contrast(1.02);
 }
 
 .project-head {
