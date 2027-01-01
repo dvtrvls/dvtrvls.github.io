@@ -263,15 +263,15 @@ function seedSky() {
     });
   }
 
-  // Light mode: broad, whisper-soft monochrome mist wisps drifting horizontally.
+  // Light mode: broad, soft monochrome cloud-mist wisps echoing the foggy cover.
   for (let i = 0; i < 8; i++) {
     clouds.push({
       x: rand(),
-      y: 0.04 + rand() * 0.68,
-      rx: 180 + rand() * 240,
-      ry: 55 + rand() * 75,
-      a: 0.028 + rand() * 0.026,
-      vx: (0.0016 + rand() * 0.0028) * (i % 2 === 0 ? 1 : -1),
+      y: 0.06 + rand() * 0.68,
+      rx: 170 + rand() * 230,
+      ry: 50 + rand() * 68,
+      a: 0.065 + rand() * 0.045,
+      vx: (0.002 + rand() * 0.0032) * (i % 2 === 0 ? 1 : -1),
     });
   }
 }
@@ -350,3 +350,110 @@ resize();
 resizeSky();
 eigenEl.textContent = formatEigenvalues(A);
 if (!reducedMotion) requestAnimationFrame(tick);
+
+// ---------- Project screenshot demo modal ----------
+const DEMOS = {
+  exlibris: {
+    title: "Ex Libris — screenshot demo (personal use only)",
+    slides: [
+      {
+        src: "project-exlibris.jpg?v=2",
+        cap: "Library covers grid — continue reading panel with progress saved to SQLite.",
+      },
+      {
+        src: "demo-exlibris-ledger.jpg",
+        cap: "Archival Ledger view — sortable table of books, subjects, pages, and status.",
+      },
+      {
+        src: "demo-exlibris-spines.jpg",
+        cap: "Bookshelf Spines view — grouped by subject with page-count-scaled spines.",
+      },
+    ],
+  },
+  cratedrop: {
+    title: "CrateDrop — screenshot demo (personal use only)",
+    slides: [
+      {
+        src: "project-cratedrop.jpg?v=2",
+        cap: "Search & download queue — add songs first, then download sequentially to a folder.",
+      },
+      {
+        src: "demo-cratedrop-settings.jpg",
+        cap: "Settings — pick download folder, audio format/quality, SoundCloud fallback, and cover art.",
+      },
+    ],
+  },
+  stamaria: {
+    title: "Tara Sta. Maria — screenshot demo (local app)",
+    slides: [
+      {
+        src: "project-stamaria.jpg?v=2",
+        cap: "Swipe discovery card around KM38 Pulong Buhangin with distance and vibe filters.",
+      },
+      {
+        src: "demo-stamaria-details.jpg",
+        cap: "Place details sheet — budget, best-for tags, Google Maps directions, and save button.",
+      },
+      {
+        src: "demo-stamaria-suggest.jpg",
+        cap: "Suggest a spot — community form to add hidden cafes, food spots, or hangouts.",
+      },
+    ],
+  },
+};
+
+const demoModal = document.getElementById("demo-modal");
+const demoTitle = document.getElementById("demo-title");
+const demoImg = document.getElementById("demo-img");
+const demoCap = document.getElementById("demo-cap");
+const demoCount = document.getElementById("demo-count");
+let activeDemo = null;
+let demoIdx = 0;
+
+function renderDemoSlide() {
+  if (!activeDemo) return;
+  const slide = activeDemo.slides[demoIdx];
+  demoTitle.textContent = activeDemo.title;
+  demoImg.src = slide.src;
+  demoImg.alt = slide.cap;
+  demoCap.textContent = slide.cap;
+  demoCount.textContent = `${demoIdx + 1} / ${activeDemo.slides.length}`;
+}
+
+function openDemo(key) {
+  if (!DEMOS[key]) return;
+  activeDemo = DEMOS[key];
+  demoIdx = 0;
+  renderDemoSlide();
+  demoModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeDemo() {
+  demoModal.hidden = true;
+  document.body.style.overflow = "";
+  activeDemo = null;
+}
+
+function stepDemo(delta) {
+  if (!activeDemo) return;
+  const len = activeDemo.slides.length;
+  demoIdx = (demoIdx + delta + len) % len;
+  renderDemoSlide();
+}
+
+document.querySelectorAll("[data-demo]").forEach((el) => {
+  el.addEventListener("click", () => openDemo(el.dataset.demo));
+});
+document.getElementById("demo-close").addEventListener("click", closeDemo);
+document.getElementById("demo-prev").addEventListener("click", () => stepDemo(-1));
+document.getElementById("demo-next").addEventListener("click", () => stepDemo(1));
+demoModal.addEventListener("click", (e) => {
+  if (e.target === demoModal) closeDemo();
+});
+document.addEventListener("keydown", (e) => {
+  if (demoModal.hidden) return;
+  if (e.key === "Escape") closeDemo();
+  else if (e.key === "ArrowLeft") stepDemo(-1);
+  else if (e.key === "ArrowRight") stepDemo(1);
+});
